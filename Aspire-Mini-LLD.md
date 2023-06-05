@@ -7,18 +7,18 @@ Aspire-Mini is a loan application that allows users to apply for loans and do re
 
 # Low Level Design
 ## Entities and Attributes
-1. User
+1. **User**
    - name
    - email
    - password
    - type(user/admin)
-2. Loan
+2. **Loan**
    - amount
    - term
    - frequency
    - status
    - paid_amount
-3. Repayment
+3. **Repayment**
    - amount
    - date
    - status
@@ -30,10 +30,10 @@ Aspire-Mini is a loan application that allows users to apply for loans and do re
 ![Aspire-Mini-ERD](https://github.com/shivap483/Aspire-Mini/assets/31549297/0febafc7-96ce-48be-b894-b7f0c0e37ffb)
 
 ## API design
-1. Health Check: To see whether the service is up and running.
+1. **Health Check:** To see whether the service is up and running.
 - endpoint: `GET- /health`
 - response: `service working`
-2. Create User: To create new users in the system
+2. **Create User:** To create new users in the system
 - endpoint: `POST- /v1/user`
 - sample body: `{
 "name" : "user1",
@@ -47,7 +47,7 @@ Aspire-Mini is a loan application that allows users to apply for loans and do re
    * type: user type (enum: `USER`, `ADMIN_USER`)
 - response: `User created successfully. userId: 2`
 
-3. Admin Login: Endpoint for admin to login
+3. **Admin Login:** Endpoint for admin to login
 - endpoint: `POST- /v1/admin/login`
 - sample body: `{
 "email" : "admin1@test.com",
@@ -57,7 +57,7 @@ Aspire-Mini is a loan application that allows users to apply for loans and do re
    * password: user's login password (number)
 - response: `Login successful. Welcome admin!`
 
-4. Fetch All Loans(Admin): admin API to fetch all users loans
+4. **Fetch All Loans(Admin):** admin API to fetch all users loans
 - endpoint: `GET- /v1/admin/loans`
 - response: `[
     {
@@ -140,7 +140,7 @@ Aspire-Mini is a loan application that allows users to apply for loans and do re
     }
 ]`
 
-5. Approve Loan(Admin): admin approve user loan
+5. **Approve Loan(Admin):** admin approve user loan
 - endpoint: `PUT- /v1/admin/loan/{loan_id}?action=approve`
 
    * loan_id: id of the loan (varchar)
@@ -191,7 +191,7 @@ Aspire-Mini is a loan application that allows users to apply for loans and do re
         "userId": 1
     }
 }`
-6. User Login: Endpoint for user to login
+6. **User Login:** Endpoint for user to login
 - endpoint: `POST- /v1/users/login`
 - sample body: `{
 "email" : "user1@test.com",
@@ -201,7 +201,7 @@ Aspire-Mini is a loan application that allows users to apply for loans and do re
    * password: user's login password (number)
 - response: `Login successful. Welcome user2!`
 
-7. Create Loan: user endpoint for creating(applying) for loan
+7. **Create Loan:** user endpoint for creating(applying) for loan
 - endpoint: `POST- /v1/loan`
 
 - sample body: `{
@@ -251,7 +251,7 @@ Aspire-Mini is a loan application that allows users to apply for loans and do re
         "userId": 2
     }
 }`
-8. Fetch User Loans: Endpoint for fetching user's all loans
+8. **Fetch User Loans:** Endpoint for fetching user's all loans
 - endpoint: `GET- /v1/loan`
 - response: `[
     {
@@ -290,7 +290,7 @@ Aspire-Mini is a loan application that allows users to apply for loans and do re
         "userId": 2
     }
 ]`
-9. Add Repayment: user endpoint to do loan repayment
+9. **Add Repayment:** user endpoint to do loan repayment
 - endpoint: `POST- /v1/loan/{loan_id}`
 - sample body: `{
     "amount": 2
