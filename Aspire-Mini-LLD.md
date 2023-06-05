@@ -28,3 +28,8 @@ Aspire-Mini is a loan application that allows users to apply for loans and do re
 
 
 ![Aspire-Mini-ERD](https://github.com/shivap483/Aspire-Mini/assets/31549297/0febafc7-96ce-48be-b894-b7f0c0e37ffb)
+
+## APIs
+1. Create User:
+- endpoint: `POST- /v1/user`
+
